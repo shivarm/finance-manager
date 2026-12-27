@@ -48,7 +48,7 @@ export const uploadAvatarService = async (file: File) => {
 };
 
 export const deleteAvatarService = async () => {
-  const response = await api.delete<ApiResponse<null>>("/profile/avatar");
+  const response = await api.delete<ApiResponse<null>>("/profile/delete/avatar");
 
   return response.data;
 };
