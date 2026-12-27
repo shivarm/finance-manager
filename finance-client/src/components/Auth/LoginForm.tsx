@@ -20,7 +20,7 @@ export default function LoginForm() {
     const { isAuthenticated } = useAuthStore.getState();
 
     if (isAuthenticated) {
-      navigate({ to: "/" });
+      navigate({ to: "/dashboard" });
     }
   }
 
