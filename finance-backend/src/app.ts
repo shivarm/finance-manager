@@ -2,7 +2,7 @@ import express from 'express';
 import cors from "cors";
 import { ENV } from "./config/env.js";
 import { connectDB } from "./lib/db.js";
-
+import { errorHandler } from "./middlewares/errorHandler.js";
 import authRoutes from "./routes/authRoutes.js";
 import financeRoutes from "./routes/financeRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
@@ -27,6 +27,7 @@ app.use("/api/finance", financeRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/analytics", analyticsRoutes);
 
+app.use(errorHandler);
 
 const startServer = async () => {
   try {
