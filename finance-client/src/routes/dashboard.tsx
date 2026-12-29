@@ -1,9 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
+import DashboardPage from "@/pages/DashboardPage";
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/dashboard')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
-  return <div>Hello "/dashboard"!</div>
-}
+export const Route = createFileRoute("/dashboard")({
+  component: DashboardPage,
+  context: () => ({
+    title: "Dashboard - Spendrift",
+  }),
+});
