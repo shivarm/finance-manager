@@ -102,6 +102,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
       if (response.data) {
         set({
           user: response.data,
+          isAuthenticated: true,
           isLoading: false,
           error: null,
         });

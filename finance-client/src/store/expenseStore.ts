@@ -188,7 +188,7 @@ export const useExpenseStore = create<ExpenseStore>((set, get) => ({
       }
 
       const queryString = queryParams.toString();
-      const endPoint = queryString ? `/expenses?${queryString}` : "/expenses";
+      const endPoint = queryString ? `/finance?${queryString}` : "/finance";
 
       const response = await getAllExpensesService(endPoint);
 
