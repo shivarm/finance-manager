@@ -27,6 +27,9 @@ app.use("/api/finance", financeRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/analytics", analyticsRoutes);
 
+// Avatar
+app.use("/uploads", express.static("uploads"));
+
 app.use(errorHandler);
 
 const startServer = async () => {

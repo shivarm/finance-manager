@@ -49,7 +49,11 @@ export default function AvatarUpload() {
     setPreviewUrl(null);
   }
 
-  const avatarUrl = user?.avatar ? `http://localhost:5000/uploads/avatars/${user.avatar}` : null;
+  const apiUrl = import.meta.env.VITE_API_URL as string;
+  const apiOrigin = new URL(apiUrl).origin;
+
+  const avatarUrl = user?.avatar ? `${apiOrigin}/uploads/avatars/${user.avatar}`
+  : null;
 
   return (
     <div className=" border border-purple-950 rounded-sm p-6">
@@ -94,7 +98,7 @@ export default function AvatarUpload() {
                 disabled={isLoading}
                 className="px-4 py-2 bg-green-600 hover:bg-green-700 disabled:bg-green-800 disabled:cursor-not-allowed text-white rounded-sm transition-colors"
               >
-                {isLoading ? "Uploading..." : "Upload"}
+                {isLoading ? "Saving..." : "Save"}
               </button>
             )}
 

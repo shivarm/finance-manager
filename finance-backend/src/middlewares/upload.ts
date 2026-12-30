@@ -1,7 +1,12 @@
 import multer from "multer";
+import fs from "node:fs";
 import path from "node:path";
 import { Request } from "express";
 import { AppError } from "./errorHandler.js";
+
+const avatarDirectory = path.resolve("uploads", "avatars");
+
+fs.mkdirSync(avatarDirectory, { recursive: true });
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {

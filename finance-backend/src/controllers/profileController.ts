@@ -65,7 +65,7 @@ export const uploadAvatar = asyncHandler(
     }
 
     if (user.avatar) {
-      const oldAvatarPath = path.join("upload", "avatars", user.avatar);
+      const oldAvatarPath = path.join("uploads", "avatars", user.avatar);
 
       try {
         await fs.unlink(oldAvatarPath);
@@ -75,6 +75,15 @@ export const uploadAvatar = asyncHandler(
         }
       }
     }
+     user.avatar = filename;
+
+    await user.save();
+
+    sendSuccess(
+      res,
+      { avatar: filename, avatarUrl: `/uploads/avatars/${filename}` },
+      "Avatar uploaded successfully",
+    );
   },
 );
 
