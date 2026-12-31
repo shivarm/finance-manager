@@ -27,7 +27,7 @@ export const updateExpense = async (
     date: string;
   },
 ) => {
-  const response = await api.post<ApiResponse<Expense>>(`/finance/${id}`, data);
+  const response = await api.put<ApiResponse<Expense>>(`/finance/${id}`, data);
   return response.data;
 };
 
