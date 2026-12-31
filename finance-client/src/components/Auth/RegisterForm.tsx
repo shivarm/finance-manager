@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, LoaderCircle, UserRound } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
 
 export default function RegisterForm() {
@@ -28,10 +28,15 @@ export default function RegisterForm() {
   }
 
   return (
-    <section className="flex flex-col gap-8 w-full max-w-md mx-auto px-4 py-8 sm:px-0">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold text-gray-100">Create Account</h1>
-        <p className="text-gray-400">Sign up to start tracking your expenses</p>
+    <section className="flex flex-col gap-8 w-full max-w-md mx-auto px-4 sm:px-0">
+      <div className="flex flex-col items-center gap-5 text-center">
+        <div className="flex size-20 shrink-0 items-center justify-center rounded-full border border-purple-400/40 bg-gradient-to-br from-purple-600/35 to-slate-900 text-purple-200 shadow-[0_0_35px_rgba(168,85,247,0.18)] ring-4 ring-purple-500/10">
+          <UserRound className="size-9" strokeWidth={1.7} aria-hidden="true" />
+        </div>
+        <div className="flex flex-col gap-2">
+          <h1 className="text-3xl font-bold text-gray-100">Create Account</h1>
+          <p className="text-gray-400">Sign up to start tracking your expenses</p>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -102,9 +107,12 @@ export default function RegisterForm() {
 
         <button
           type="submit"
-          className="w-full px-6 py-3 bg-purple-800 text-gray-100 rounded-sm hover:bg-purple-700 transition-colors cursor-pointer border border-purple-700 font-medium"
+          disabled={isLoading}
+          aria-busy={isLoading}
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-purple-700 bg-purple-800 px-6 py-3 font-medium text-gray-100 transition-colors hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-80"
         >
-          {isLoading ? "Signing up ..." : "Sign Up"}
+          {isLoading && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
+          {isLoading ? "Creating account..." : "Sign Up"}
         </button>
       </form>
 
