@@ -28,6 +28,7 @@ export interface AuthState {
 export interface Avatar {
   avatar: string;
   avatarUrl: string;
+  avatarPublicId: string;
 }
 
 export interface ExportData {

@@ -38,11 +38,7 @@ export const uploadAvatarService = async (file: File) => {
     "/profile/avatar",
     formData,
     {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    },
-  );
+});
 
   return response.data;
 };
