@@ -1,42 +1,32 @@
 import multer from "multer";
-import fs from "node:fs";
-import path from "node:path";
-import { Request } from "express";
 import { AppError } from "./errorHandler.js";
 
-const avatarDirectory = path.resolve("uploads", "avatars");
-
-fs.mkdirSync(avatarDirectory, { recursive: true });
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/avatars/");
-  },
-
-  filename: (req: Request, file, cb) => {
-    const userId = req.userId;
-    const timestamp = Date.now();
-    const ext = path.extname(file.originalname);
-    const filename = `${userId}-${timestamp}${ext}`;
-
-    cb(null, filename);
-  },
-});
-
-const fileFilter = (req: Request, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
-  const allowedTypes = ["image/jpeg", "image/jpg", "image/png"];
+const fileFilter = (
+  req: Express.Request,
+  file: Express.Multer.File,
+  cb: multer.FileFilterCallback
+) => {
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+  ];
 
   if (allowedTypes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new AppError("Only JPEG, JPG and PNG images are allowed", 400));
+    cb(
+      new AppError(
+        "Only JPEG and PNG images are allowed",
+        400
+      )
+    );
   }
 };
 
 export const upload = multer({
-  storage: storage,
-  fileFilter: fileFilter,
+  storage: multer.memoryStorage(),
+  fileFilter,
   limits: {
-    fileSize: 1024 * 1024 * 5,
+    fileSize: 5 * 1024 * 1024,
   },
 });

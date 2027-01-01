@@ -8,6 +8,7 @@ import bcrypt from "bcryptjs";
 import path from "node:path";
 import fs from "node:fs/promises";
 import Finance from "../models/finance.model.js";
+import { uploadImage, deleteImage } from "../services/uploadService.js";
 
 export const getProfile = asyncHandler(async (req: Request, res: Response, next: NextFunction) => {
   const userId = req.userId;
@@ -50,41 +51,56 @@ export const getAvatar = asyncHandler(async (req: Request, res: Response, next: 
 });
 
 export const uploadAvatar = asyncHandler(
-  async (req: Request, res: Response, next: NextFunction) => {
+  async (req: Request, res: Response) => {
     const userId = req.userId;
 
     if (!req.file) {
-      throw new AppError("Please upload an file", 400);
+      throw new AppError("Please upload an image", 400);
     }
 
-    const filename = req.file!.filename;
-    const user = await User.findOne({ _id: userId });
+    const user = await User.findById(userId);
 
     if (!user) {
       throw new AppError("User not found", 404);
     }
 
-    if (user.avatar) {
-      const oldAvatarPath = path.join("uploads", "avatars", user.avatar);
+    // Preserve previous image information
+    const oldPublicId = user.avatarPublicId;
 
-      try {
-        await fs.unlink(oldAvatarPath);
-      } catch (error: any) {
-        if (error.code !== "ENOENT") {
-          throw new AppError("Failed to delete old avatar", 500);
-        }
-      }
+    // Upload new image
+    const result = await uploadImage(req.file.buffer, {
+      folder: "profile-avatars",
+      public_id: userId,
+    });
+
+    // Update MongoDB
+    user.avatar = result.secure_url;
+    user.avatarPublicId = result.public_id;
+
+    try {
+      await user.save();
+    } catch (error) {
+      // Roll back newly uploaded image if DB update fails
+      await deleteImage(result.public_id).catch(() => null);
+      throw error;
     }
-     user.avatar = filename;
 
-    await user.save();
+    // Delete previous image after successful DB update
+    if (oldPublicId && oldPublicId !== result.public_id) {
+      await deleteImage(oldPublicId).catch((error) => {
+        console.error("Old avatar cleanup failed:", error);
+      });
+    }
 
     sendSuccess(
       res,
-      { avatar: filename, avatarUrl: `/uploads/avatars/${filename}` },
-      "Avatar uploaded successfully",
+      {
+        avatar: user.avatar,
+        avatarPublicId: user.avatarPublicId,
+      },
+      "Avatar uploaded successfully"
     );
-  },
+  }
 );
 
 export const deleteAvatar = asyncHandler(

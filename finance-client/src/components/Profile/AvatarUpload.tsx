@@ -28,16 +28,14 @@ export default function AvatarUpload() {
   async function handleUpload() {
     if (!selectedFile) return;
 
-    useAuthStore.setState({ error: null });
-
-    await uploadAvatar(selectedFile);
-
-    if (!error) {
+    try {
+      await uploadAvatar(selectedFile);
       setSelectedFile(null);
       setPreviewUrl(null);
+    } catch (error) {
+      console.error("Avatar upload failed:", error);
     }
   }
-
   async function handleDelete() {
     const confirmed = window.confirm("Are you sure you want to delete your avatar?");
 
@@ -49,11 +47,7 @@ export default function AvatarUpload() {
     setPreviewUrl(null);
   }
 
-  const apiUrl = import.meta.env.VITE_API_URL as string;
-  const apiOrigin = new URL(apiUrl).origin;
-
-  const avatarUrl = user?.avatar ? `${apiOrigin}/uploads/avatars/${user.avatar}`
-  : null;
+  const avatarUrl = user?.avatar || null;
 
   return (
     <div className=" border border-purple-950 rounded-sm p-6">
@@ -101,7 +95,11 @@ export default function AvatarUpload() {
                 {isLoading ? "Saving..." : "Save"}
               </button>
             )}
-
+            {error && (
+              <p className="text-sm text-red-500" role="alert">
+                {error}
+              </p>
+            )}
             {user?.avatar && !selectedFile && (
               <button
                 onClick={handleDelete}

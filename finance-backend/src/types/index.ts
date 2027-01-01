@@ -37,6 +37,7 @@ export interface IUser extends Document {
   email: string;
   password: string;
   avatar?: string;
+  avatarPublicId?: string;
   createdAt: Date;
   updatedAt: Date;
 }

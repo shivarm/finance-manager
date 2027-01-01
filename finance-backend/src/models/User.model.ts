@@ -19,6 +19,10 @@ const userSchema = new mongoose.Schema<IUser>(
     avatar: {
       type: String,
     },
+    avatarPublicId: {
+      type: String,
+      default: null,
+    },
   },
   {
     timestamps: true,
