@@ -95,7 +95,11 @@ export default function AvatarUpload() {
                 {isLoading ? "Saving..." : "Save"}
               </button>
             )}
-
+            {error && (
+              <p className="text-sm text-red-500" role="alert">
+                {error}
+              </p>
+            )}
             {user?.avatar && !selectedFile && (
               <button
                 onClick={handleDelete}
